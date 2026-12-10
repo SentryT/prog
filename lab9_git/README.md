@@ -1,4 +1,4 @@
-# LAB 9: GitHub
+<h1 align="center"> LAB 9: GitHub</h1>
 
 <h2 align="center">Оценка 3:</h2>
 
