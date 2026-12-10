@@ -195,3 +195,51 @@ PS E:\Важное\Другое\учеба\prog\prog>
 ```
 Git сохранил изменения, которые находились в Stage на момент создания коммита. Поэтому удаление комментария, выполненное после git add, в этот коммит не попало.
 Также в коммит попали изменения файла README.md, поскольку он тоже находился в Stage.
+
+## 15. Как сейчас выглядит status? Журнал (log)?
+Выполняем команду `git status`:
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git status
+On branch main
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   lab9_git/README.md
+        modified:   lab9_git/sort.c
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+Git показывает, что файлы README.md и sort.c изменены, но ещё не добавлены в Stage. Это означает, что после последнего коммита остались несохранённые в истории изменения.
+
+Теперь посмотрим историю коммитов с помощью команды `git log`:
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git log 
+commit 07ee0b0b311b4f4684b07e27712b2d0325e0ac42 (HEAD -> main)
+Author: SentryT <fu.gu77@yandex.ru>
+Date:   Thu Dec 10 13:43:43 2026 +0700
+
+    Update sort.c
+
+commit c1bb7b541812e51aa0a36b276b78f491620dda00
+Author: SentryT <fu.gu77@yandex.ru>
+Date:   Thu Dec 10 13:28:40 2026 +0700
+
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+В журнале отображаются все созданные коммиты. Последним коммитом является Update sort.c. Также можно увидеть автора, дату создания и уникальный хеш каждого коммита.
+
+## 16. Добавьте в stage и закоммитьте последнее изменение 
+Добавляем в stage наши последние изменения в sort.c и README.md:
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git add lab9_git/README.md
+PS E:\Важное\Другое\учеба\prog\prog> git add lab9_git/sort.c   
+```
+Коммитим:
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git commit -m "Update sort.c and README.md"
+[main 5153d1f] Update README.md
+ 2 files changed, 80 insertions(+), 3 deletions(-)
+PS E:\Важное\Другое\учеба\prog\prog>
+```
