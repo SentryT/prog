@@ -467,7 +467,8 @@ PS E:\Важное\Другое\учеба\prog\prog>
 ### 17. Убедиться, что в github.com две ветки master и mybranch. Не забыть запушить изменения master ветки в master
 На github.com успешно созданы две ветки:  
 - https://github.com/SentryT/prog/tree/main
-- https://github.com/SentryT/prog/tree/mybranch  
+- https://github.com/SentryT/prog/tree/mybranch
+
 Запушим изменения master ветки в master (в нашем случае ветка main):
 ```bash
 PS E:\Важное\Другое\учеба\prog\prog> git switch main
