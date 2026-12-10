@@ -41,3 +41,32 @@ Date:   Tue Dec 8 14:56:45 2026 +0700
 :
 ```
 В git log отображаются все наши *изменения и коммиты* с нашим репозиторием. Можно листать логи при помощи стрелочек вверх/вниз. На Q мы можем перестать смотреть логи.
+
+## 3. Создайте файл sort.c и вставьте туда код функции любой сортировки. У нас будет сортировка пузырьком.
+```python
+void sort(int arr[], int n) {
+    int temp;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+```
+## 4. Как сейчас выглядит вывод git status?
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        lab9_git/sort.c
+
+nothing added to commit but untracked files present (use "git add" to track)
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
