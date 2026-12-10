@@ -116,3 +116,82 @@ PS E:\Важное\Другое\учеба\prog\prog>
 `Your branch is ahead of 'origin/main' by 2 commits` — теперь у нас два локальных коммита, которые ещё не отправлены на GitHub. Это файлик README.md и наш sort.c
 `nothing to commit` - новых изменений для коммита нет.
 `working tree clean` - рабочая директория чистая.
+
+## 9. Добавить комментарий с любым текстом в этот же файл (sort.c)
+Добавим комментарий в sort.c: `// Функция сортировки массива методом пузырька`. Сохраним файл локально.
+
+## 10. Проверка состояния Git после изменения файла
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git status
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   lab9_git/README.md
+        modified:   lab9_git/sort.c
+
+no changes added to commit (use "git add" and/or "git commit -a")
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+После добавления комментария в файл sort.c и внесения изменений в README.md команда `git status` обнаружила два изменённых файла. Оба файла находятся в состоянии modified и пока не добавлены в Stage.
+
+## 11. Добавьте (add) изменение файла
+Добавим изменения двух файлов - sort.c и README.md - при помощи команды `git add`
+
+## 12. Как сейчас выглядит git status?
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git status
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   lab9_git/README.md
+        modified:   lab9_git/sort.c
+
+PS E:\Важное\Другое\учеба\prog\prog> 
+``` 
+Теперь мы видим, что Git подготовил оба изменённых файла (README.md и sort.c) к сохранению в следующем коммите.
+
+## 13. Измените файл еще раз (уберем старый комментарий)
+Удаляем ранее добавленный комментарий в файле sort.c и сохраняем изменения.
+
+Теперь команда git status показывает следующее:
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git status
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   lab9_git/README.md
+        modified:   lab9_git/sort.c
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   lab9_git/sort.c
+
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+Теперь один и тот же файл sort.c отображается в двух разделах. Это означает, что предыдущая версия изменений уже добавлена в Stage, а удаление комментария является новым изменением, которое ещё не подготовлено к коммиту.
+
+## 14. Сделайте коммит
+Выполняем команду:
+```bash
+git commit -m "Update sort.c
+```
+Результат:
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git commit -m "Update sort.c"
+[main 07ee0b0] Update sort.c
+ 2 files changed, 41 insertions(+), 1 deletion(-)
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+Git сохранил изменения, которые находились в Stage на момент создания коммита. Поэтому удаление комментария, выполненное после git add, в этот коммит не попало.
+Также в коммит попали изменения файла README.md, поскольку он тоже находился в Stage.
