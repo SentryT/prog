@@ -78,3 +78,41 @@ PS E:\Важное\Другое\учеба\prog\prog>
 Для этого воспользуемся командой `git add lab9_git/sort.c`
 
 ## 6. Как сейчас выглядит git status?
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git status                   
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   lab9_git/sort.c
+
+PS E:\Важное\Другое\учеба\prog\prog>
+```
+`Your branch is ahead of 'origin/main' by 1 commit` - у нас есть один локальный коммит, который ещё не отправлен на GitHub (файлик README.md)
+`Changes to be committed` - изменения подготовлены к сохранению.
+`new file: lab9_git/sort.c` - Git собирается добавить новый файл в следующий коммит.
+
+## 7. Закоммитить файл в репозиторий
+Для этого воспользуемся командой `git commit -m "Add sort.c"`, где ключ *-m* позволяет сразу указать сообщение коммита.
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git commit -m "Add sort.c" 
+[main c1bb7b5] Add sort.c
+ 1 file changed, 12 insertions(+)
+ create mode 100644 lab9_git/sort.c
+```
+
+## 8. Как сейчас выглядит git status?
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git status
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+`Your branch is ahead of 'origin/main' by 2 commits` — теперь у нас два локальных коммита, которые ещё не отправлены на GitHub. Это файлик README.md и наш sort.c
+`nothing to commit` - новых изменений для коммита нет.
+`working tree clean` - рабочая директория чистая.
