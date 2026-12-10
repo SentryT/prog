@@ -1,6 +1,6 @@
 # LAB 9: GitHub
 
-## Оценка 3:
+<h2 align="right">Оценка 3:</h2>
 
 ### 1. Используем git status, чтобы узнать, на какой ветке мы находимся:
 
@@ -265,7 +265,8 @@ PS E:\Важное\Другое\учеба\prog\prog>
 ```
 Готово! Все наши локальные изменения сохранились в репозитории на GitHub.
 
-### **Ветки**
+<b align="right">Ветки</b>
+
 ### 1. Используйте git branch mybranch, чтобы создать новую ветку с именем mybranch.
 ```bash
 PS E:\Важное\Другое\учеба\prog\prog> git branch mybranch
@@ -515,7 +516,7 @@ To https://github.com/SentryT/prog.git
 PS E:\Важное\Другое\учеба\prog\prog>
 ```
 
-## Оценка 4
+<h2 align="right">Оценка 4</h2>
 ### 1. Переключитесь на ветку mybranch. В ней будет файл sort.c из предыдущих шагов с функцией сортировки 
 ```bash
 PS E:\Важное\Другое\учеба\prog\prog> git switch mybranch
