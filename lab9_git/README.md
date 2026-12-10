@@ -141,6 +141,10 @@ PS E:\Важное\Другое\учеба\prog\prog>
 
 ## 11. Добавьте (add) изменение файла
 Добавим изменения двух файлов - sort.c и README.md - при помощи команды `git add`
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git add lab9_git/README.md
+PS E:\Важное\Другое\учеба\prog\prog> git add lab9_git/sort.c
+```
 
 ## 12. Как сейчас выглядит git status?
 ```bash
