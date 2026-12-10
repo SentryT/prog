@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 void sort(int arr[], int n) {
     int temp;
     for (int i = 0; i < n - 1; i++) {
@@ -9,4 +11,15 @@ void sort(int arr[], int n) {
             }
         }
     }
+}
+
+int main() {
+    int a[] = {2, 0};
+    int n = sizeof(a) / sizeof(a[0]);
+    sort(a, n);
+    printf("Sorted array: \n");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", a[i]);
+    }
+    printf("\n");
 }
