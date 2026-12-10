@@ -463,3 +463,27 @@ To https://github.com/SentryT/prog.git
 branch 'mybranch' set up to track 'origin/mybranch'.
 PS E:\Важное\Другое\учеба\prog\prog> 
 ```
+
+### 17. Убедиться, что в github.com две ветки master и mybranch. Не забыть запушить изменения master ветки в master
+На github.com успешно созданы две ветки:  
+- https://github.com/SentryT/prog/tree/main
+- https://github.com/SentryT/prog/tree/mybranch  
+Запушим изменения master ветки в master (в нашем случае ветка main):
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'. 
+PS E:\Важное\Другое\учеба\prog\prog> git add lab9_git/README.md
+PS E:\Важное\Другое\учеба\prog\prog> git add lab9_git/file2.txt
+PS E:\Важное\Другое\учеба\prog\prog> git commit -m "Update README.md, and add file2.txt"
+[main 930978b] Update README.md, and add file2.txt
+PS E:\Важное\Другое\учеба\prog\prog> git push -u origin main                            
+Enumerating objects: 7, done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (4/4), done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/SentryT/prog.git
+   ba1f42b..930978b  main -> main
+branch 'main' set up to track 'origin/main'.
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
