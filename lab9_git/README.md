@@ -488,3 +488,35 @@ To https://github.com/SentryT/prog.git
 branch 'main' set up to track 'origin/main'.
 PS E:\Важное\Другое\учеба\prog\prog> 
 ```
+
+Также удалим лишний README.md в mybranch:
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git switch mybranch
+Your branch is up to date with 'origin/mybranch'.
+PS E:\Важное\Другое\учеба\prog\prog> git rm lab9_git/README.md
+rm 'lab9_git/README.md'
+On branch mybranch
+Your branch is up to date with 'origin/mybranch'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        deleted:    lab9_git/README.md
+
+PS E:\Важное\Другое\учеба\prog\prog> git commit -m "Remove README.md"
+[mybranch f579871] Remove README.md
+ delete mode 100644 lab9_git/README.md
+PS E:\Важное\Другое\учеба\prog\prog> git push
+Delta compression using up to 12 threads
+Compressing objects: 100% (3/3), done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/SentryT/prog.git
+   646f6f1..f579871  mybranch -> mybranch
+PS E:\Важное\Другое\учеба\prog\prog>
+```
+
+## Оценка 4
+### 1. Переключитесь на ветку mybranch. В ней будет файл sort.c из предыдущих шагов с функцией сортировки 
+```bash
+
+```
