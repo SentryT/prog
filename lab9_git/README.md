@@ -3,13 +3,41 @@
 ## 1. Используем git status, чтобы узнать, на какой ветке мы находимся:
 
 ```bash
+PS E:\Важное\Другое\учеба\prog\prog> git status
+On branch main
+Your branch is up to date with 'origin/main'.
 
+nothing to commit, working tree clean
+PS E:\Важное\Другое\учеба\prog\prog> 
 ```
 
 Сейчас мы находимся на ветке **main**
 
 ## 2. Как выглядит git log?
 ```bash
+PS E:\Важное\Другое\учеба\prog\prog> git log 
+commit 8aca1d559d66359ebfc2c0ed6e163695f1158e65 (HEAD -> main, origin/main, origin/HEAD)
+Author: SentryT <fu.gu77@yandex.ru>
+Date:   Thu Dec 10 13:00:59 2026 +0700
 
+    Edit README.md
+
+commit e913892cd49a5b9bb75c27a66bce5f20ed175d85
+Author: SentryT <fu.gu77@yandex.ru>
+Date:   Tue Dec 8 15:03:35 2026 +0700
+
+    Edit README.md
+
+commit 421971305548c663da8b7bab0ace1b8ae980f412
+Author: SentryT <fu.gu77@yandex.ru>
+Date:   Tue Dec 8 15:02:47 2026 +0700
+
+    Edit README.md
+
+commit 4e263cfc7ff0cdbe06a2f13fc3321795d1cafdfd
+Author: SentryT <fu.gu77@yandex.ru>
+Date:   Tue Dec 8 14:56:45 2026 +0700
+
+:
 ```
 В git log отображаются все наши *изменения и коммиты* с нашим репозиторием. Можно листать логи при помощи стрелочек вверх/вниз. На Q мы можем перестать смотреть логи.
