@@ -43,7 +43,8 @@ Date:   Tue Dec 8 14:56:45 2026 +0700
 В git log отображаются все наши *изменения и коммиты* с нашим репозиторием. Можно листать логи при помощи стрелочек вверх/вниз. На Q мы можем перестать смотреть логи.
 
 ## 3. Создайте файл sort.c и вставьте туда код функции любой сортировки. У нас будет сортировка пузырьком.
-```python
+Файл **sort.c** выглядит так:
+```c
 void sort(int arr[], int n) {
     int temp;
     for (int i = 0; i < n - 1; i++) {
@@ -57,6 +58,7 @@ void sort(int arr[], int n) {
     }
 }
 ```
+
 ## 4. Как сейчас выглядит вывод git status?
 ```bash
 PS E:\Важное\Другое\учеба\prog\prog> git status
@@ -70,3 +72,9 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 PS E:\Важное\Другое\учеба\prog\prog> 
 ```
+Обнаружены новые, еще неотслеживаемые файлы **Untracked files**. Таковым файлом является наш **sort.c**. *nothing added to commit* - пока нечего коммитить, поскольку файл не добавлен в Stage.
+
+## 5. Добавьте файл в область stage (add)
+Для этого воспользуемся командой `git add lab9_git/sort.c`
+
+## 6. Как сейчас выглядит git status?
