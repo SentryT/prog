@@ -518,5 +518,367 @@ PS E:\Важное\Другое\учеба\prog\prog>
 ## Оценка 4
 ### 1. Переключитесь на ветку mybranch. В ней будет файл sort.c из предыдущих шагов с функцией сортировки 
 ```bash
-
+PS E:\Важное\Другое\учеба\prog\prog> git switch mybranch
+Switched to branch 'mybranch'
+Your branch is up to date with 'origin/mybranch'.
+PS E:\Важное\Другое\учеба\prog\prog> 
 ```
+
+### 2. Перезапишите содержимое в sort.c добавив функцию main(), в которой будет объявлен массив из нескольких чисел (пример int a[] = {4, 2, 0};) и вызвана функция сортировки для этого массива.
+```c
+#include <stdio.h>
+
+void sort(int arr[], int n) {
+    int temp;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+void main() {
+    int a[] = {4, 2, 0};
+    int n = sizeof(a) / sizeof(a[0]);
+    sort(a, n);
+    printf("Sorted array: \n");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", a[i]);
+    }
+    printf("\n");
+}
+```
+
+### 3. Что вам говорит git diff?
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git diff
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index 091bf45..0e5c32b 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++
+ void sort(int arr[], int n) {
+     int temp;
+     for (int i = 0; i < n - 1; i++) {
+@@ -10,3 +12,14 @@ void sort(int arr[], int n) {
+         }
+     }
+ }
++
++int main() {
++    int a[] = {4, 2, 0};
++    int n = sizeof(a) / sizeof(a[0]);
++    sort(a, n);
++    printf("Sorted array: \n");
++    for (int i = 0; i < n; i++) {
++        printf("%d ", a[i]);
++    }
++    printf("\n");
++}
+\ No newline at end of file
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+*git diff* показывает изменения в файле по сравнению с последним коммитом.  
+- Строки с "-" - удаленный или замененнный код
+- Строки с "+" - добавленный код
+
+### 4. Что вам говорит git diff --staged? Пустой? 
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git diff --staged
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+Пустой.  
+Потому что мы пока не добавили изменения в Staged
+
+### 5. Добавьте в staged файл sort.c
+Сделать это можно при помощи команды `git add`:
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git add lab9_git/sort.c
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+
+### 6. Что вам говорит git diff?
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git diff
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+*git diff* пустой, так как эта команда показывает изменения, которые ещё не добавлены в Staged.
+
+### 7. Что вам говорит git diff --staged?
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git diff --staged
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index 091bf45..0e5c32b 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++
+ void sort(int arr[], int n) {
+     int temp;
+     for (int i = 0; i < n - 1; i++) {
+@@ -10,3 +12,14 @@ void sort(int arr[], int n) {
+         }
+     }
+ }
++
++int main() {
++    int a[] = {4, 2, 0};
++    int n = sizeof(a) / sizeof(a[0]);
++    sort(a, n);
++    printf("Sorted array: \n");
++    for (int i = 0; i < n; i++) {
++        printf("%d ", a[i]);
++    }
++    printf("\n");
++}
+\ No newline at end of file
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+Git покажет изменения в sort.c, которые мы добавили в Staged командой *git add*.
+
+### 8. Удалите любое из чисел в массиве в sort.c
+Удалим число "4" :
+```c
+...
+int main() {
+    int a[] = {2, 0};
+    int n = sizeof(a) / sizeof(a[0]);
+...
+```
+
+### 9. Что вам говорит git diff?
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git diff
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index 0e5c32b..580ce2b 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -14,7 +14,7 @@ void sort(int arr[], int n) {
+ }
+ 
+ int main() {
+-    int a[] = {4, 2, 0};
++    int a[] = {2, 0};
+     int n = sizeof(a) / sizeof(a[0]);
+     sort(a, n);
+     printf("Sorted array: \n");
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+Git покажет новое изменение: удаление числа "4" из массива. Точнее - покажет удаление строки инициализации массива и добавление новой строки инициализации массива, только без числа "4"
+
+### 10. Что вам говорит git diff --staged?
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git diff --staged
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index 091bf45..0e5c32b 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++
+ void sort(int arr[], int n) {
+     int temp;
+     for (int i = 0; i < n - 1; i++) {
+@@ -10,3 +12,14 @@ void sort(int arr[], int n) {
+         }
+     }
+ }
++
++int main() {
++    int a[] = {4, 2, 0};
++    int n = sizeof(a) / sizeof(a[0]);
++    sort(a, n);
++    printf("Sorted array: \n");
++    for (int i = 0; i < n; i++) {
++        printf("%d ", a[i]);
++    }
++    printf("\n");
++}
+\ No newline at end of file
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+Git по-прежнему покажет предыдущую версию изменений, которую мы добавили в Staged. Удаление числа "4" туда ещё не попало.
+
+### 11. Объясните, что происходит
+Git хранит подготовленные изменения отдельно от изменений в рабочей директории.  
+  
+После выполнения `git add sort.c` мы изменили массив, удалив из него число "4", но повторно не добавили файл в Staged.  
+  
+В результате появились два состояния одного файла:
+- В Staged находится версия, подготовленная к коммиту.
+- В рабочей директории находится более новая версия файла с дополнительными изменениями.
+  
+
+### 12. Запустите git status и обратите внимание, что sort.c присутствует дважды в выводе.
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git status
+On branch mybranch
+Your branch is up to date with 'origin/mybranch'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   lab9_git/sort.c
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   lab9_git/sort.c
+```
+Поэтому команда `git status` отображает `sort.c` дважды: в разделах `Changes to be committed` и `Changes not staged for commit`.  
+  
+Команда `git diff` показывает разницу между рабочей директорией и Staged, а `git diff --staged` - между Staged и последним коммитом.
+
+### 13. Запустите git restore --staged sort.c, чтобы отменить индексацию изменения 
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git restore --staged lab9_git/sort.c
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+
+### 14. Что вам теперь говорит git status?
+```bash
+On branch mybranch
+Your branch is up to date with 'origin/mybranch'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   lab9_git/sort.c
+
+no changes added to commit (use "git add" and/or "git commit -a")
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+После выполнения команды `git restore --staged sort.c` файл был убран из Staged. При этом изменения в самом файле сохранились.  
+Теперь `sort.c` отображается только один раз в разделе `Changes not staged for commit`, поскольку изменения больше не подготовлены к коммиту.
+
+### 15. Индексируйте изменение (add) и сделайте коммит
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git add lab9_git/sort.c
+PS E:\Важное\Другое\учеба\prog\prog> git commit -m "Update sort.c"
+[mybranch 62b2768] Update sort.c
+ 1 file changed, 13 insertions(+)
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+
+### 16. Как выглядит журнал?
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git log --oneline --graph
+* 62b2768 (HEAD -> mybranch) Update sort.c
+* f579871 (origin/mybranch) Remove README.md
+* 646f6f1 Update README.md
+...
+```
+В журнале появился новый коммит `Update sort.c` с хешем `62b2768`. Он содержит изменения файла `sort.c`, которые мы добавили и сохранили с помощью команд `git add` и `git commit`.  
+Указатель `HEAD` находится на последнем коммите ветки `mybranch`, что подтверждает успешное сохранение изменений.
+
+### 17. Добавьте в sort.c в main() printf(“hello git\n”);. 
+```c
+...
+printf("Hello, git!\n");
+...
+```
+
+### 18. Каково содержимое sort.c? 
+```c
+#include <stdio.h>
+
+void sort(int arr[], int n) {
+    int temp;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main() {
+    int a[] = {2, 0};
+    int n = sizeof(a) / sizeof(a[0]);
+    sort(a, n);
+    printf("Sorted array: \n");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", a[i]);
+    }
+    printf("\n");
+    printf("Hello, git!\n");
+}
+```
+
+### 19. Что нам говорит git status? 
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git status
+On branch mybranch
+Your branch is ahead of 'origin/mybranch' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   lab9_git/sort.c
+
+no changes added to commit (use "git add" and/or "git commit -a")
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+
+Команда `git status` показывает, что файл `sort.c` был изменён после последнего коммита.  
+Изменения находятся в рабочей директории и не добавлены в Staged.
+
+### 20. Запустите git restore sort.c
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git restore lab9_git/sort.c
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+
+### 21. Каково содержимое sort.c?
+```c
+#include <stdio.h>
+
+void sort(int arr[], int n) {
+    int temp;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main() {
+    int a[] = {2, 0};
+    int n = sizeof(a) / sizeof(a[0]);
+    sort(a, n);
+    printf("Sorted array: \n");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", a[i]);
+    }
+    printf("\n");
+}
+```
+Была удалена строка `printf("Hello, git!\n")`
+
+### 22. Что нам говорит git status?
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git status
+On branch mybranch
+Your branch is ahead of 'origin/mybranch' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing added to commit but untracked files present (use "git add" to track)
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
+После выполнения команды `git restore sort.c` изменения в файле были отменены. Команда `git status` показывает отсутствие незакоммиченных изменений в отслеживаемых файлах.
+
+### 23. Запушить на удаленный репо ветку. 
