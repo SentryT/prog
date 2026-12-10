@@ -72,7 +72,8 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 PS E:\Важное\Другое\учеба\prog\prog> 
 ```
-Обнаружены новые, еще неотслеживаемые файлы **Untracked files**. Таковым файлом является наш **sort.c**. *nothing added to commit* - пока нечего коммитить, поскольку файл не добавлен в Stage.
+Обнаружены новые, еще неотслеживаемые файлы **Untracked files**. Таковым файлом является наш **sort.c**.  
+*nothing added to commit* - пока нечего коммитить, поскольку файл не добавлен в Stage.
 
 ## 5. Добавьте файл в область stage (add)
 Для этого воспользуемся командой `git add lab9_git/sort.c`
@@ -90,8 +91,8 @@ Changes to be committed:
 
 PS E:\Важное\Другое\учеба\prog\prog>
 ```
-`Your branch is ahead of 'origin/main' by 1 commit` - у нас есть один локальный коммит, который ещё не отправлен на GitHub (файлик README.md)
-`Changes to be committed` - изменения подготовлены к сохранению.
+`Your branch is ahead of 'origin/main' by 1 commit` - у нас есть один локальный коммит, который ещё не отправлен на GitHub (файлик README.md)  
+`Changes to be committed` - изменения подготовлены к сохранению.  
 `new file: lab9_git/sort.c` - Git собирается добавить новый файл в следующий коммит.
 
 ## 7. Закоммитить файл в репозиторий
@@ -113,8 +114,8 @@ Your branch is ahead of 'origin/main' by 2 commits.
 nothing to commit, working tree clean
 PS E:\Важное\Другое\учеба\prog\prog> 
 ```
-`Your branch is ahead of 'origin/main' by 2 commits` — теперь у нас два локальных коммита, которые ещё не отправлены на GitHub. Это файлик README.md и наш sort.c
-`nothing to commit` - новых изменений для коммита нет.
+`Your branch is ahead of 'origin/main' by 2 commits` — теперь у нас два локальных коммита, которые ещё не отправлены на GitHub. Это файлик README.md и наш sort.c  
+`nothing to commit` - новых изменений для коммита нет.  
 `working tree clean` - рабочая директория чистая.
 
 ## 9. Добавить комментарий с любым текстом в этот же файл (sort.c)
@@ -158,8 +159,7 @@ PS E:\Важное\Другое\учеба\prog\prog>
 Теперь мы видим, что Git подготовил оба изменённых файла (README.md и sort.c) к сохранению в следующем коммите.
 
 ## 13. Измените файл еще раз (уберем старый комментарий)
-Удаляем ранее добавленный комментарий в файле sort.c и сохраняем изменения.
-
+Удаляем ранее добавленный комментарий в файле sort.c и сохраняем изменения.  
 Теперь команда git status показывает следующее:
 ```bash
 PS E:\Важное\Другое\учеба\prog\prog> git status
@@ -211,8 +211,7 @@ Changes not staged for commit:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
-Git показывает, что файлы README.md и sort.c изменены, но ещё не добавлены в Stage. Это означает, что после последнего коммита остались несохранённые в истории изменения.
-
+Git показывает, что файлы README.md и sort.c изменены, но ещё не добавлены в Stage. Это означает, что после последнего коммита остались несохранённые в истории изменения.  
 Теперь посмотрим историю коммитов с помощью команды `git log`:
 ```bash
 PS E:\Важное\Другое\учеба\prog\prog> git log 
