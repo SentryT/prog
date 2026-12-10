@@ -882,3 +882,16 @@ PS E:\Важное\Другое\учеба\prog\prog>
 После выполнения команды `git restore sort.c` изменения в файле были отменены. Команда `git status` показывает отсутствие незакоммиченных изменений в отслеживаемых файлах.
 
 ### 23. Запушить на удаленный репо ветку. 
+```bash
+PS E:\Важное\Другое\учеба\prog\prog> git push
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 531 bytes | 531.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/SentryT/prog.git
+   f579871..62b2768  mybranch -> mybranch
+PS E:\Важное\Другое\учеба\prog\prog> 
+```
