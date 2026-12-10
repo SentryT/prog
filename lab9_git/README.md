@@ -243,3 +243,19 @@ PS E:\Важное\Другое\учеба\prog\prog> git commit -m "Update sort
  2 files changed, 80 insertions(+), 3 deletions(-)
 PS E:\Важное\Другое\учеба\prog\prog>
 ```
+
+## 17. Запушим на удаленный репо (git push)
+'''bash
+PS E:\Важное\Другое\учеба\prog\prog> git push
+Enumerating objects: 24, done.
+Counting objects: 100% (24/24), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (20/20), done.
+Writing objects: 100% (21/21), 4.79 KiB | 1.20 MiB/s, done.
+Total 21 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (5/5), done.
+To https://github.com/SentryT/prog.git
+   52ab188..8a00e3d  main -> main
+PS E:\Важное\Другое\учеба\prog\prog> 
+'''
+Готово! Все наши локальные изменения сохранились в репозитории на GitHub.
