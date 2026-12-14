@@ -897,3 +897,190 @@ To https://github.com/SentryT/prog.git
    f579871..62b2768  mybranch -> mybranch
 PS E:\Важное\Другое\учеба\prog\prog> 
 ```
+
+<p align="right"><b>Ветки и ff-merge</b></p>
+
+### 1. Создать файл greeting.txt, проиндексировать его и закоммитить с сообщением “Add file greeting.txt”.
+Создаем файл.
+Далее индексируем и коммитим с сообщением:
+```bash
+PS E:\Важное\Другое\учеба\prog> git add lab9_git/greeting.txt
+PS E:\Важное\Другое\учеба\prog> git commit -m "Add file greeting.txt"
+[main 2fd4746] Add file greeting.txt
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 lab9_git/greeting.txt
+PS E:\Важное\Другое\учеба\prog> 
+```
+
+### 2. Добавить в этот файл слово hello, индексируем и коммитим с текстом "Add content to greeting.txt"
+```bash
+PS E:\Важное\Другое\учеба\prog> git add lab9_git/greeting.txt
+PS E:\Важное\Другое\учеба\prog> git commit -m "Add content to greeting.txt"
+[main 3e364fc] Add content to greeting.txt
+ 1 file changed, 1 insertion(+)
+PS E:\Важное\Другое\учеба\prog> 
+```
+
+### 3. Создайте ветку с именем feature/uppercase.
+```bash
+PS E:\Важное\Другое\учеба\prog> git branch feature/uppercase
+PS E:\Важное\Другое\учеба\prog> 
+```
+
+### 4. Переключитесь на эту ветку
+```bash
+PS E:\Важное\Другое\учеба\prog> git switch feature/uppercase
+M       lab9_git/README.md
+Switched to branch 'feature/uppercase'
+PS E:\Важное\Другое\учеба\prog> 
+```
+
+### 5. Каков вывод git status?
+```bash
+PS E:\Важное\Другое\учеба\prog> git status
+On branch feature/uppercase
+...
+```
+git status сообщает нам, что мы находимся на ветке feature/uppercase
+
+### 6. Отредактируйте greeting.txt, чтобы он содержал приветствие в верхнем регистре (HELLO) 
+Редактируем файл:  
+`hello` -> `HELLO`
+
+### 7. Добавьте файл greeting.txt и закоммитьте
+```bash
+PS E:\Важное\Другое\учеба\prog> git add lab9_git/greeting.txt
+PS E:\Важное\Другое\учеба\prog> git commit -m "Change greeting to uppercase"
+[feature/uppercase 7695494] Change greeting to uppercase
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS E:\Важное\Другое\учеба\prog> 
+```
+
+### 8. Каков вывод git branch?
+```bash
+PS E:\Важное\Другое\учеба\prog> git branch
+* feature/uppercase
+  main
+PS E:\Важное\Другое\учеба\prog> 
+```
+git branch соощает нам, что у нас есть две ветки. По символу "*" можно понять, что мы находимся сейчас на ветке feature/uppercase
+
+### 9. Каков вывод git log --oneline --graph --all
+```bash
+PS E:\Важное\Другое\учеба\prog> git log --oneline --graph --all
+* 7695494 (HEAD -> feature/uppercase) Change greeting to uppercase
+* 3e364fc (main) Add content to greeting.txt
+* 2fd4746 Add file greeting.txt
+* 04e2d79 (origin/main, origin/HEAD) Add GIF for repo
+* 1a4b2e0 Update README.md
+...
+```
+По графу видно, что ветка `feature/uppercase` содержит новый коммит с изменением текста на `HELLO`, которого ещё нет в ветке `main`.
+
+### 10. Переключитесь на главную ветку
+```bash
+PS E:\Важное\Другое\учеба\prog> git switch main
+M       lab9_git/README.md
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+PS E:\Важное\Другое\учеба\prog> 
+```
+Переключились на главную ветку `main`. В ней находятся два новых коммита, которые ещё не отправлены на GitHub. Файл `README` имеет незакоммиченные изменения.
+
+### 11. Используйте cat, чтобы увидеть содержимое файла greetings.txt 
+```bash
+PS E:\Важное\Другое\учеба\prog> cat lab9_git/greeting.txt
+hello
+PS E:\Важное\Другое\учеба\prog> 
+```
+Файл `greeting.txt` содержит текст `hello`, так как изменения на заглавные буквы пока находятся только в ветке `feature/uppercase`.
+
+### 12. Сравните ветки 
+```bash
+PS E:\Важное\Другое\учеба\prog> git diff main feature/uppercase
+diff --git a/lab9_git/greeting.txt b/lab9_git/greeting.txt
+index b6fc4c6..d9605cb 100644
+--- a/lab9_git/greeting.txt
++++ b/lab9_git/greeting.txt
+@@ -1 +1 @@
+-hello
+\ No newline at end of file
++HELLO
+\ No newline at end of file
+PS E:\Важное\Другое\учеба\prog> 
+```
+Сравнение показало, что в ветке `feature/uppercase` содержимое файла `greeting.txt` изменено с `hello` на `HELLO`. В ветке `main` осталось прежнее содержимое.
+
+### 13. Объедините ветки 
+```bash
+PS E:\Важное\Другое\учеба\prog> git merge feature/uppercase
+Updating 3e364fc..7695494
+Fast-forward
+ lab9_git/greeting.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS E:\Важное\Другое\учеба\prog> 
+```
+Ветки `main` и `feature/uppercase` успешно объединены. Произошло быстрое перемещение (Fast-forward), так как ветка `feature/uppercase` содержала более новую версию истории. Файл `greeting.txt` обновлён.
+
+### 14. Используйте cat, чтобы увидеть содержимое файла greetings.txt 
+```bash
+PS E:\Важное\Другое\учеба\prog> cat lab9_git/greeting.txt
+HELLO
+PS E:\Важное\Другое\учеба\prog> 
+```
+После объединения веток содержимое файла `greeting.txt` изменилось на `HELLO`.
+
+### 15. Удалите ветку с заглавными буквами (feature/uppercase) 
+```bash
+PS E:\Важное\Другое\учеба\prog> git branch -d feature/uppercase
+Deleted branch feature/uppercase (was 7695494).
+PS E:\Важное\Другое\учеба\prog> 
+```
+Ветка `feature/uppercase` успешно удалена.
+
+### 16. Смержить ветку mybranch в master (git merge)
+Выполняем слияние ветки mybranch с главной веткой main:  
+`git merge origin/mybranch`  
+При слиянии возникли конфликты в файлах `README.md`, `giphy.gif` и `lab9_git/README.md`. Разрешаем конфликты, сохраняя версии файлов из ветки main, после чего добавляем разрешённые файлы и завершаем слияние.
+```bash
+git add README.md giphy.gif lab9_git/README.md
+git commit -m "Merge mybranch into main"
+```
+```bash
+PS E:\Важное\Другое\учеба\prog> git commit -m "Merge mybranch into main"
+[main 7746034] Merge mybranch into main
+PS E:\Важное\Другое\учеба\prog> 
+```
+
+### 17. Что выводит git log --oneline --graph --all?
+```bash
+PS E:\Важное\Другое\учеба\prog> git log --oneline --graph --all
+*   7746034 (HEAD -> main) Merge mybranch into main
+|\  
+| * fb8b22a (origin/mybranch) Edit main README.md
+| * ea8d8dc Edit main README.md
+| * 0eb630e Add GIF
+| * 0471b63 Edit main README.md
+| * 62b2768 Update sort.c
+| * f579871 Remove README.md
+| * 646f6f1 Update README.md
+| * 628fe3d Add screenshots.docx
+...
+```
+По графу видно, что слияние веток `main` и `mybranch` успешно завершено. Создан общий коммит 7746034, объединивший историю обеих веток.
+
+### 18. Запушить изменения ветки master на удаленный репо.
+```bash
+PS E:\Важное\Другое\учеба\prog> git push origin main
+Enumerating objects: 18, done.
+Counting objects: 100% (18/18), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (12/12), done.
+Writing objects: 100% (14/14), 1.37 KiB | 703.00 KiB/s, done.
+Total 14 (delta 6), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (6/6), completed with 1 local object.
+To https://github.com/SentryT/prog.git
+   04e2d79..7746034  main -> main
+PS E:\Важное\Другое\учеба\prog> 
+```
